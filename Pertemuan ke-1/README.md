@@ -19,15 +19,15 @@
 
 **Bukti Eksekusi (Screenshot):**
 * **Before** *(Kondisi awal / Kesalahan kompilasi)*:
-![SS Before Satu.java](output\java-before.png)
+<img src="output/java-before.png" alt="SS Before Satu.java">
 
 * **After** *(Kondisi akhir / Eksekusi berhasil)*:
-![SS After Satu.java](output\java-after.png)
+<img src="output/java-after.png" alt="SS After Satu.java">
 
 
 ### Output
 **Output Program:**
-![Output Java](output\output-java.png)
+<img src="output/output-java.png" alt="Output Java">
 
 ---
 
@@ -39,14 +39,14 @@
 
 **Bukti Eksekusi (Screenshot):**
 * **Before** *(Kondisi awal / Galat logika)*:
-![SS Before satu.php](output\php-before.png)
+<img src="output/php-before.png" alt="SS Before satu.php">
 
 * **After** *(Kondisi akhir / Eksekusi berhasil)*:
-![SS After satu.php](output\php-after.png)
+<img src="output/php-after.png" alt="SS After satu.php">
 
 ### Output
 **Output Program:**
-![Output PHP](output\output-php.png)
+<img src="output/output-php.png" alt="Output PHP">
 
 ---
 
