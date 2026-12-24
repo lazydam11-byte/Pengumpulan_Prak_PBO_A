@@ -20,8 +20,18 @@ class StoreBukuRequest extends FormRequest
             'penulis' => ['required', 'string', 'max:255'],
             'tahun' => ['required', 'integer', 'min:1900', 'max:2100'],
             'jumlah_eksemplar' => ['required', 'integer', 'min:0'],
-            'bahasa' => ['required', 'string', 'max:10'],
+            'bahasa' => ['required', 'string', 'in:id,en,ar'],
             'status' => ['sometimes', 'string', 'in:tersedia,dipinjam,rusak'],
+        ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return [
+            'bahasa.required' => 'Kolom bahasa wajib diisi.',
+            'bahasa.string' => 'Kolom bahasa harus berupa teks.',
+            'bahasa.in' => 'Kolom bahasa hanya boleh bernilai: id, en, atau ar.',
         ];
     }
 }

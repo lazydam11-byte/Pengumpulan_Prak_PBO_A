@@ -21,13 +21,20 @@ final class InMemoryBookRepository implements BookRepository
             'penulis' => 'Service Container',
             'tahun' => 2026,
             'jumlah_eksemplar' => 5,
+            'bahasa' => 'id',
             'status' => StatusBuku::Tersedia->value,
         ]);
     }
 
-    public function semua(): Collection
+    public function semua(?string $bahasa = null): Collection
     {
-        return collect(array_values($this->data));
+        $koleksi = collect(array_values($this->data));
+
+        if ($bahasa !== null && $bahasa !== '') {
+            return $koleksi->where('bahasa', $bahasa)->values();
+        }
+
+        return $koleksi;
     }
 
     public function cariByIsbn(string $isbn): ?Buku

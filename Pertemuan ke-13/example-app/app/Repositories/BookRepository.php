@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 interface BookRepository
 {
     /** @return Collection<int, Buku> */
-    public function semua(): Collection;
+    public function semua(?string $bahasa = null): Collection;
 
     public function cariByIsbn(string $isbn): ?Buku;
 

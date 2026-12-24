@@ -7,6 +7,7 @@ use App\Http\Resources\BukuResource;
 use App\Services\PeminjamanService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illumianate\Http\Request;
 
 class BukuController extends Controller
 {
@@ -14,9 +15,12 @@ class BukuController extends Controller
         private readonly PeminjamanService $peminjamanService,
     ) {}
 
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
-        return BukuResource::collection($this->peminjamanService->daftarBuku());
+        $bahasa = $request->query('bahasa');
+        $bahasa = is_string($bahasa) && trim($bahasa) !== '' ? trim($bahasa) : null;
+
+        return BukuResource::collection($this->peminjamanService->daftarBuku($bahasa));
     }
 
     public function show(string $isbn): BukuResource

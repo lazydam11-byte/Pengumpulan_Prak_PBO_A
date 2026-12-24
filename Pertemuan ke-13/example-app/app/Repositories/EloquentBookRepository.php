@@ -10,9 +10,15 @@ use Illuminate\Support\Collection;
 
 final class EloquentBookRepository implements BookRepository
 {
-    public function semua(): Collection
+    public function semua(?string $bahasa = null): Collection
     {
-        return Buku::query()->orderBy('isbn')->get();
+        $query = Buku::query();
+
+        if ($bahasa !== null && $bahasa !== '') {
+            $query->berbahasa($bahasa);
+        }
+
+        return $query->orderBy('isbn')->get();
     }
 
     public function cariByIsbn(string $isbn): ?Buku

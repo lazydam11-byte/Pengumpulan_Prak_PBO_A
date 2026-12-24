@@ -22,9 +22,9 @@ final class PeminjamanService
     ) {}
 
     /** @return Collection<int, Buku> */
-    public function daftarBuku(): Collection
+    public function daftarBuku(?string $bahasa = null): Collection
     {
-        return $this->bookRepository->semua();
+        return $this->bookRepository->semua($bahasa);
     }
 
     public function cariBuku(string $isbn): Buku
