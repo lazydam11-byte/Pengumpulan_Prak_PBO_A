@@ -1,0 +1,18 @@
+{
+    "name": "univpancasila/perpustakaan",
+    "description": "Praktikum PBO Sesi 9 & 10 — Informatika UP",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Perpustakaan\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Perpustakaan\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "nesbot/carbon": "^3.16"
+    }
+}

@@ -1,0 +1,8 @@
+vendor/
+composer.phar
+
+*.log
+
+.vscode/
+.DS_Store
+Thumbs.db
