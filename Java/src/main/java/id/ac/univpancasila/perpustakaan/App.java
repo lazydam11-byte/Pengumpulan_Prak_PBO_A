@@ -1,5 +1,9 @@
 package id.ac.univpancasila.perpustakaan;
 
+import java.util.Locale;
+
+import id.ac.univpancasila.perpustakaan.denda.AturanDenda;
+import id.ac.univpancasila.perpustakaan.denda.AturanDendaFactory;
 import id.ac.univpancasila.perpustakaan.exception.AnggotaTidakDitemukanException;
 import id.ac.univpancasila.perpustakaan.exception.BatasPinjamTerlampauiException;
 import id.ac.univpancasila.perpustakaan.exception.BukuSedangDipinjamException;
@@ -8,6 +12,8 @@ import id.ac.univpancasila.perpustakaan.exception.PerpustakaanException;
 import id.ac.univpancasila.perpustakaan.model.Anggota;
 import id.ac.univpancasila.perpustakaan.model.Buku;
 import id.ac.univpancasila.perpustakaan.model.Peminjaman;
+import id.ac.univpancasila.perpustakaan.repository.BookRepository;
+import id.ac.univpancasila.perpustakaan.repository.InMemoryBookRepository;
 import id.ac.univpancasila.perpustakaan.service.LibraryService;
 import id.ac.univpancasila.perpustakaan.service.PerpustakaanService;
 import id.ac.univpancasila.perpustakaan.util.Format;
@@ -57,10 +63,11 @@ public class App {
         System.out.println("  " + p);
         System.out.println("  Stok PBO-001 kembali: " + buku1.getJumlahEksemplar());
 
-        // 4. Uji singkat LibraryService (hasil refactoring guard clause)
-        System.out.println("\n=== Uji LibraryService (Guard Clause) ===");
-        LibraryService ls = new LibraryService();
-        ls.tambahBuku("978-1", "Clean Code", 1);
+        // 4. Uji LibraryService dengan InMemoryBookRepository (Sesi 12)
+        System.out.println("\n=== Uji LibraryService (BookRepository) ===");
+        BookRepository bookRepo = new InMemoryBookRepository();
+        LibraryService ls = new LibraryService(bookRepo);
+        ls.tambahBuku(new Buku("978-1", "Clean Code", "Robert C. Martin", 1));
         ls.daftarkanAnggota("A01");
         ls.pinjam("A01", "978-1");
         System.out.println("  Pinjam 978-1 berhasil. Sisa stok: " + ls.sisaEksemplar("978-1"));
@@ -69,6 +76,21 @@ public class App {
         } catch (BukuSedangDipinjamException e) {
             System.out.println("  [Tertangkap] ISBN=" + e.getIsbn()
                     + ", Judul='" + e.getJudul() + "' -> " + e.getMessage());
+        }
+
+        // 5. Uji Strategy Pattern Denda (Sesi 12)
+        System.out.println("\n=== Uji AturanDenda (Strategy & Factory) ===");
+        int hariTerlambat = 4;
+        Locale id = Locale.forLanguageTag("id-ID");
+        for (String jenis : new String[]{"mahasiswa", "dosen", "kehormatan", "alumni"}) {
+            AturanDenda aturan = AturanDendaFactory.untuk(jenis);
+            System.out.printf(id, "  %-28s -> %d hari: Rp%,.0f%n",
+                    aturan.nama(), hariTerlambat, ls.hitungDenda(aturan, hariTerlambat));
+        }
+        try {
+            AturanDendaFactory.untuk("umum");
+        } catch (IllegalArgumentException e) {
+            System.out.println("  [Jenis tidak dikenal] " + e.getMessage());
         }
     }
 

@@ -4,66 +4,93 @@ declare(strict_types=1);
 
 namespace Perpustakaan\Service;
 
+use InvalidArgumentException;
+use Perpustakaan\Denda\AturanDenda;
 use Perpustakaan\Exception\AnggotaTidakDitemukanException;
 use Perpustakaan\Exception\BatasPinjamTerlampauiException;
 use Perpustakaan\Exception\BukuSedangDipinjamException;
 use Perpustakaan\Exception\BukuTidakDitemukanException;
+use Perpustakaan\Model\Buku;
+use Perpustakaan\Repository\BookRepository;
 
 /**
- * Hasil refactoring dari LibraryServiceKotor menggunakan guard clause
- * dan custom exception domain perpustakaan.
+ * Hasil refactoring LibraryService dengan guard clause, custom exception,
+ * Dependency Injection BookRepository (DIP), dan Strategy AturanDenda (OCP).
  */
 final class LibraryService
 {
     public const int BATAS_PINJAM = 3;
 
     /** @var array<string,int> */
-    private array $stok = [];
-    /** @var array<string,string> */
-    private array $judul = [];
-    /** @var array<string,int> */
     private array $pinjaman = [];
 
-    public function tambahBuku(string $isbn, string $judulBuku, int $eksemplar): void
+    public function __construct(
+        private readonly BookRepository $repo,
+        private readonly AturanDenda $aturanDenda,
+    ) {}
+
+    public function tambahBuku(Buku $buku): void
     {
-        $this->stok[$isbn] = ($this->stok[$isbn] ?? 0) + $eksemplar;
-        $this->judul[$isbn] = $judulBuku;
+        $this->repo->simpan($buku);
     }
 
     public function daftarkanAnggota(string $idAnggota): void
     {
+        if (trim($idAnggota) === '') {
+            throw new InvalidArgumentException('ID anggota tidak boleh kosong.');
+        }
         $this->pinjaman[$idAnggota] ??= 0;
     }
 
     /**
-     * Meminjam satu eksemplar buku untuk anggota terdaftar.
+     * Meminjam satu eksemplar buku menggunakan guard clause.
      *
      * @throws AnggotaTidakDitemukanException jika ID anggota belum terdaftar
-     * @throws BukuTidakDitemukanException    jika ISBN tidak ada di katalog
-     * @throws BukuSedangDipinjamException    jika stok buku habis (<= 0)
-     * @throws BatasPinjamTerlampauiException jika jumlah pinjaman anggota sudah mencapai batas
+     * @throws BukuTidakDitemukanException    jika ISBN tidak ditemukan di repository
+     * @throws BukuSedangDipinjamException    jika stok buku habis
+     * @throws BatasPinjamTerlampauiException jika jumlah pinjaman anggota mencapai batas
      */
     public function pinjam(string $idAnggota, string $isbn): void
     {
         if (!array_key_exists($idAnggota, $this->pinjaman)) {
             throw new AnggotaTidakDitemukanException($idAnggota);
         }
-        if (!array_key_exists($isbn, $this->stok)) {
+
+        $buku = $this->repo->cariByIsbn($isbn);
+        if ($buku === null) {
             throw new BukuTidakDitemukanException($isbn);
         }
-        if ($this->stok[$isbn] <= 0) {
-            throw new BukuSedangDipinjamException($isbn, $this->judul[$isbn]);
+
+        if (!$buku->tersedia()) {
+            throw new BukuSedangDipinjamException($buku->getNomorInduk(), $buku->getJudul());
         }
+
         if ($this->pinjaman[$idAnggota] >= self::BATAS_PINJAM) {
             throw new BatasPinjamTerlampauiException($idAnggota, self::BATAS_PINJAM);
         }
 
-        $this->stok[$isbn]--;
+        $this->repo->kurangiStok($buku);
         $this->pinjaman[$idAnggota]++;
+    }
+
+    /** @return Buku[] */
+    public function daftarBuku(): array
+    {
+        return $this->repo->cariSemua();
     }
 
     public function sisaEksemplar(string $isbn): int
     {
-        return $this->stok[$isbn] ?? 0;
+        return $this->repo->cariByIsbn($isbn)?->getJumlahEksemplar() ?? 0;
+    }
+
+    public function hitungDenda(int $hariTerlambat): float
+    {
+        return $this->aturanDenda->hitung($hariTerlambat);
+    }
+
+    public function namaAturanDenda(): string
+    {
+        return $this->aturanDenda->nama();
     }
 }
