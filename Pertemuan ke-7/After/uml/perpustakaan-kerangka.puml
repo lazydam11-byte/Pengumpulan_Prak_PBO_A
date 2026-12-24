@@ -1,0 +1,127 @@
+@startuml perpustakaan-class
+title Sistem Perpustakaan — Class Diagram (Sesi 7)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package model {
+
+  enum StatusKoleksi {
+    TERSEDIA
+    DIPINJAM
+    RUSAK
+    HILANG
+  }
+
+  interface JenisKeanggotaan {
+    + getLabel() : String
+    + dendaPerHari() : double
+  }
+
+  class Mahasiswa {
+    + getLabel() : String
+    + dendaPerHari() : double
+  }
+
+  class Dosen {
+    + getLabel() : String
+    + dendaPerHari() : double
+  }
+
+  class AnggotaKehormatan {
+    + getLabel() : String
+    + dendaPerHari() : double
+  }
+
+  JenisKeanggotaan <|.. Mahasiswa
+  JenisKeanggotaan <|.. Dosen
+  JenisKeanggotaan <|.. AnggotaKehormatan
+
+  abstract class Koleksi {
+    - nomorInduk : String
+    - judul : String
+    - penulis : String
+    - tahun : int
+    - jumlahEksemplar : int
+    - status : StatusKoleksi
+    + {abstract} masaPinjamHari() : int
+    + {abstract} bolehDipinjam() : boolean
+    + tersedia() : boolean
+    + kurangiEksemplar() : void
+    + tambahEksemplar() : void
+    + setStatus(status : StatusKoleksi) : void
+  }
+
+  class Buku {
+    + masaPinjamHari() : int
+    + bolehDipinjam() : boolean
+    + tambahBab(bab : Bab) : void
+  }
+
+  class Majalah {
+    + masaPinjamHari() : int
+    + bolehDipinjam() : boolean
+  }
+
+  class Skripsi {
+    + masaPinjamHari() : int
+    + bolehDipinjam() : boolean
+  }
+
+  Koleksi <|-- Buku
+  Koleksi <|-- Majalah
+  Koleksi <|-- Skripsi
+
+  class Bab {
+    - nomor : int
+    - judul : String
+  }
+
+  class Anggota {
+    + {static} MAKS_PINJAM : int = 3
+    - nomorAnggota : String
+    - nama : String
+    - jenis : JenisKeanggotaan
+    + bolehMeminjam(jumlahAktif : int) : boolean
+    + getNomorAnggota() : String
+    + getJenis() : JenisKeanggotaan
+  }
+
+  class Peminjaman {
+    - anggota : Anggota
+    - koleksi : Koleksi
+    - tanggalPinjam : LocalDate
+    - tanggalJatuhTempo : LocalDate
+    - tanggalKembali : LocalDate
+    + sudahKembali() : boolean
+    + kembalikan(tanggal : LocalDate) : void
+    + hitungDenda(tanggalHitung : LocalDate) : double
+  }
+
+  ' ── RELASI ANTAR-MODEL ───────────────────────────────────
+  Buku "1" *-- "1..*" Bab : terdiri atas
+  Anggota "1" o-- "0..*" Peminjaman : memiliki
+  Peminjaman "0..*" --> "1" Koleksi : merujuk
+  Koleksi "0..*" --> "1" StatusKoleksi : berstatus
+  Anggota "0..*" --> "1" JenisKeanggotaan : berjenis
+
+}
+
+package service {
+  class PerpustakaanService {
+    + tambahKoleksi(k : Koleksi) : void
+    + daftarkanAnggota(a : Anggota) : void
+    + pinjam(nomorAnggota : String, nomorInduk : String) : Peminjaman
+    + kembalikan(nomorAnggota : String, nomorInduk : String) : void
+    + cariKoleksi(nomorInduk : String) : Koleksi
+    + daftarSedangDipinjam() : List<Koleksi>
+    + riwayatPeminjaman(nomorAnggota : String) : List<Peminjaman>
+  }
+}
+
+' ── RELASI SERVICE KE MODEL ────────────────────────────────
+PerpustakaanService "1" o-- "0..*" Koleksi : mengelola
+PerpustakaanService "1" o-- "0..*" Anggota : mendaftarkan
+PerpustakaanService "1" o-- "0..*" Peminjaman : mencatat
+
+@enduml
