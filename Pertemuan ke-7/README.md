@@ -26,7 +26,7 @@
 
 ### Output
 **Hasil Render Class Diagram (PlantUML):**
-<img src="output/sc-uml-perpustakaan-after.png" alt="Hasil Render Class Diagram Perpustakaan">
+<img src="output/uml-perpustakaan-after.png" alt="Hasil Render Class Diagram Perpustakaan">
 
 ---
 
