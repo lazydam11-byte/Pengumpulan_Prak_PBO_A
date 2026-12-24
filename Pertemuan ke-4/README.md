@@ -7,7 +7,7 @@
 | **Kelas** | A |
 | **Mata Kuliah** | Pemrograman Berbasis Objek (PBO) |
 | **Pertemuan** | [4] - Pewarisan (Inheritance) |
-| **Tanggal** | [24 December 2026] |
+| **Tanggal** | [8 October 2026] |
 
 ---
 
