@@ -19,7 +19,7 @@
 
 **Bukti Eksekusi (Screenshot):**
 - **Before** *(Kondisi awal / Kode sebelum TODO dilengkapi)*:
-<img src="output/java-Pegawai-before.png" alt="SS Before Pegawai.java">
+<img src="output/java-pegawai-before.png" alt="SS Before Pegawai.java">
 
 - **After** *(Kondisi akhir / Kode lengkap)*:
 <img src="output/java-Pegawai-after.png" alt="SS After Pegawai.java">
@@ -32,10 +32,10 @@
 
 **Bukti Eksekusi (Screenshot):**
 - **Before** *(Kondisi awal / Kode sebelum TODO dilengkapi)*:
-<img src="output/java-PegawaiTetap-before.png" alt="SS Before PegawaiTetap.java">
+<img src="output/java-pegawaiTetap-before.png" alt="SS Before PegawaiTetap.java">
 
 - **After** *(Kondisi akhir / Kode lengkap)*:
-<img src="output/java-PegawaiTetap-after.png" alt="SS After PegawaiTetap.java">
+<img src="output/java-pegawaiTetap-after.png.png" alt="SS After PegawaiTetap.java">
 
 - **TODO 1** *(Kondisi akhir / Kode lengkap)*:
 <img src="output/java-pegawaiTetap-todo1.png" alt="SS Todo 1 PegawaiTetap.java">
@@ -118,10 +118,10 @@
 
 **Bukti Eksekusi (Screenshot):**
 - **Before** *(Kondisi awal / Sebelum kelas turunan baru ditambahkan)*:
-<img src="output/php-Pegawai-before.png" alt="SS Before main.php">
+<img src="output/php-Main-before.png" alt="SS Before main.php">
 
 - **After** *(Kondisi akhir / Eksekusi berhasil)*:
-<img src="output/php-Pegawai-after.png" alt="SS After main.php">
+<img src="output/php-Main-after.png" alt="SS After main.php">
 
 ### Output
 **Output Program PHP:**
