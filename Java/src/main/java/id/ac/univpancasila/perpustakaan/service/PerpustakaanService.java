@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import id.ac.univpancasila.perpustakaan.Repository;
 import id.ac.univpancasila.perpustakaan.exception.AnggotaTidakDitemukanException;
 import id.ac.univpancasila.perpustakaan.exception.BatasPinjamTerlampauiException;
 import id.ac.univpancasila.perpustakaan.exception.BukuSedangDipinjamException;
@@ -14,46 +15,36 @@ import id.ac.univpancasila.perpustakaan.model.Peminjaman;
 
 public class PerpustakaanService {
 
-    private final List<Buku> koleksi = new ArrayList<>();
-    private final List<Anggota> daftarAnggota = new ArrayList<>();
+    private final Repository<Buku> koleksi = new Repository<>(Buku::getNomorInduk);
+    private final Repository<Anggota> daftarAnggota = new Repository<>(Anggota::getNomorAnggota);
     private final List<Peminjaman> daftarPeminjaman = new ArrayList<>();
 
     public void tambahKoleksi(Buku buku) {
         if (buku == null) {
             throw new IllegalArgumentException("Buku tidak boleh null.");
         }
-        koleksi.add(buku);
+        koleksi.simpan(buku);
     }
 
     public void daftarkanAnggota(Anggota anggota) {
         if (anggota == null) {
             throw new IllegalArgumentException("Anggota tidak boleh null.");
         }
-        daftarAnggota.add(anggota);
+        daftarAnggota.simpan(anggota);
     }
 
     public Buku cariKoleksi(String nomorInduk) {
         if (nomorInduk == null || nomorInduk.isBlank()) {
             return null;
         }
-        for (Buku b : koleksi) {
-            if (b.getNomorInduk().equals(nomorInduk)) {
-                return b;
-            }
-        }
-        return null;
+        return koleksi.cariById(nomorInduk).orElse(null);
     }
 
     public Anggota cariAnggota(String nomorAnggota) {
         if (nomorAnggota == null || nomorAnggota.isBlank()) {
             return null;
         }
-        for (Anggota a : daftarAnggota) {
-            if (a.getNomorAnggota().equals(nomorAnggota)) {
-                return a;
-            }
-        }
-        return null;
+        return daftarAnggota.cariById(nomorAnggota).orElse(null);
     }
 
     public Peminjaman pinjam(String nomorAnggota, String nomorInduk) {
@@ -101,7 +92,7 @@ public class PerpustakaanService {
     }
 
     public List<Buku> getKoleksi() {
-        return List.copyOf(koleksi);
+        return koleksi.cariSemua();
     }
 
     public List<Peminjaman> getPeminjaman() {
