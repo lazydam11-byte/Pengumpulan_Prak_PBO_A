@@ -20,6 +20,7 @@ class StoreBukuRequest extends FormRequest
             'penulis' => ['required', 'string', 'max:255'],
             'tahun' => ['required', 'integer', 'min:1900', 'max:2100'],
             'jumlah_eksemplar' => ['required', 'integer', 'min:0'],
+            'bahasa' => ['required', 'string', 'max:10'],
             'status' => ['sometimes', 'string', 'in:tersedia,dipinjam,rusak'],
         ];
     }

@@ -16,6 +16,7 @@ class BukuResource extends JsonResource
             'penulis' => $this->penulis,
             'tahun' => $this->tahun,
             'jumlah_eksemplar' => $this->jumlah_eksemplar,
+            'bahasa' => $this->bahasa,
             'status' => $this->status?->value ?? $this->status,
             'tersedia' => $this->tersedia(),
             'created_at' => $this->created_at,

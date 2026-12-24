@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\StatusBuku;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -21,6 +22,7 @@ class Buku extends Model
         'penulis',
         'tahun',
         'jumlah_eksemplar',
+        'bahasa',
         'status',
     ];
 
@@ -36,6 +38,11 @@ class Buku extends Model
     public function peminjaman(): HasMany
     {
         return $this->hasMany(Peminjaman::class);
+    }
+
+    public function scopeBerbahasa(Builder $query, string $bahasa): Builder
+    {
+        return $query->where('bahasa', $bahasa);
     }
 
     public function tersedia(): bool
